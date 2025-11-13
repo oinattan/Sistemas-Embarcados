@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Estação IoT - Leitura do Sensor</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width:700px; margin:2rem auto; }
+      .card { border:1px solid #ddd; padding:1rem; border-radius:6px; }
+      .value { font-size:2rem; font-weight:600; }
+    </style>
+  </head>
+  <body>
+    <h1>Estação de Monitoramento IoT</h1>
+    <div class="card">
+      <div>Temperatura: <span id="temp" class="value">--</span> °C</div>
+      <div>Umidade: <span id="hum" class="value">--</span> %</div>
+      <div>Pressão: <span id="pres" class="value">--</span> hPa</div>
+      <div style="margin-top:.5rem;font-size:.9rem;color:#666">Última atualização: <span id="ts">--</span></div>
+    </div>
+
+    <h2>Monitor da Máquina (CPU / Memória / Disco / Rede)</h2>
+    <div class="card">
+      <div>CPU: <span id="cpu" class="value">--</span> %</div>
+      <div>Memória: <span id="mem" class="value">--</span> %</div>
+      <div>Disco: <span id="disk" class="value">--</span> %</div>
+      <div>Rede: <span id="net_sent" class="value">--</span> B/s ↑ &nbsp; <span id="net_recv" class="value">--</span> B/s ↓</div>
+      <div style="margin-top:.5rem;font-size:.9rem;color:#666">Última atualização: <span id="ts_sys">--</span></div>
+    </div>
+
+    <script>
+      async function update(){
+        try{
+          const res = await fetch('/reading');
+          const j = await res.json();
+          document.getElementById('temp').textContent = j.temperature ?? '--';
+          document.getElementById('hum').textContent = j.humidity ?? '--';
+          document.getElementById('pres').textContent = j.pressure ?? '--';
+          document.getElementById('ts').textContent = j.timestamp ?? new Date().toISOString();
+        }catch(e){
+          console.error(e);
+        }
+      }
+
+      async function updateSystem(){
+        try{
+          const res = await fetch('/system');
+          const j = await res.json();
+          document.getElementById('cpu').textContent = j.cpu_percent ?? '--';
+          document.getElementById('mem').textContent = (j.memory && j.memory.percent) ? j.memory.percent : '--';
+          document.getElementById('disk').textContent = (j.disk && j.disk.percent) ? j.disk.percent : '--';
+          const net = j.net || {};
+          document.getElementById('net_sent').textContent = net.bytes_sent_per_sec ?? '--';
+          document.getElementById('net_recv').textContent = net.bytes_recv_per_sec ?? '--';
+          document.getElementById('ts_sys').textContent = j.timestamp ?? new Date().toISOString();
+        }catch(e){
+          console.error(e);
+        }
+      }
+
+      update();
+      updateSystem();
+      setInterval(update, 5000);
+      setInterval(updateSystem, 2000);
+    </script>
+  </body>
+</html>

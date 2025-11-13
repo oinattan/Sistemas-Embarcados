@@ -1,0 +1,3 @@
+# Requisitos específicos do Projeto14 (Arduino)
+# Geralmente não há dependências Python para o firmware Arduino,
+# mas este arquivo permite que o requirements raiz inclua este subprojeto.

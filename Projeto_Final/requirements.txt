@@ -1,0 +1,10 @@
+
+# Requerências principais do projeto central
+Flask>=2.0
+requests>=2.28
+pyserial>=3.5
+
+# Incluir requirements dos subprojetos (pip irá ler estes arquivos)
+-r Projeto13_RaspberryPi/requirements.txt
+-r Projeto14_Arduino/requirements.txt
+-r Projeto15_Testing/requirements.txt

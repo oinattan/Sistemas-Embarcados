@@ -1,0 +1,12 @@
+[Unit]
+Description=Estacao IoT - Flask App
+After=network.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/Projeto_Final/Projeto13_RaspberryPi
+ExecStart=/usr/bin/python3 app.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

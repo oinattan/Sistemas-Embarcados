@@ -1,0 +1,3 @@
+pyserial
+# Requisitos do Projeto15 (Testes/Depuração)
+# Adicione aqui pacotes usados para testes, ex: pytest

@@ -1,0 +1,7 @@
+Flask>=2.0
+Adafruit-Blinka
+adafruit-circuitpython-bme280
+# O pacote Adafruit_DHT faz detecção de plataforma lendo /proc/cpuinfo;
+# isso falha no Windows. Instale apenas em Linux (Raspberry Pi).
+Adafruit_DHT; sys_platform == 'linux'
+psutil>=5.9
